@@ -10,7 +10,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: traefik
-      version: 43.0.0
+      version: 43.1.0
   interval: 12h
   install:
     crds: Create
