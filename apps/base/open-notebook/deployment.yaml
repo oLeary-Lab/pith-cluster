@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open-notebook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: open-notebook
+  template:
+    metadata:
+      labels:
+        app: open-notebook
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: open-notebook
+          image:
+          ports:
+            - containerPort:
+          volumeMounts:
+            - name: open-notebook-data
+              mountPath: /etc/open-notebook/data
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          envFrom:
+            - secretRef:
+                name: open-notebook-dotenv
+      volumes:
+        - name: open-notebook-data
+          persistentVolumeClaim:
+            claimName: open-notebook-pvc
+      securityContext:
+        runAsNonRoot: true
+        runAsUser:
