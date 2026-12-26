@@ -10,7 +10,7 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: kube-prometheus-stack
-      version: 94.4.1
+      version: 96.2.1
   interval: 12h
   install:
     crds: Create
