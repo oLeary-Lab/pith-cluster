@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: open-notebook-config
+data:
+  API_URL: https://notai.olearylab.com
+  CORS_ORIGINS: https://notai.olearylab.com

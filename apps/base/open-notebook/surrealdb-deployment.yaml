@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: open-notebook-surrealdb
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: open-notebook-surrealdb
+  template:
+    metadata:
+      labels:
+        app: open-notebook-surrealdb
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: surrealdb
+          image: surrealdb/surrealdb:v2.7.0@sha256:e5d7387e3727bbe2f7cd6d869e48cd34777272258572ead37c9656b25f745723
+
+          args:
+            - start
+            - --log
+            - info
+            - rocksdb:/mydata/mydatabase.db
+
+          ports:
+            - containerPort: 8000
+
+          env:
+            - name: SURREAL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: open-notebook-dotenv
+                  key: SURREAL_USER
+            - name: SURREAL_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: open-notebook-dotenv
+                  key: SURREAL_PASSWORD
+
+          volumeMounts:
+            - name: surrealdb-data
+              mountPath: /mydata
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+      volumes:
+        - name: surrealdb-data
+          persistentVolumeClaim:
+            claimName: surrealdb-pvc
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault

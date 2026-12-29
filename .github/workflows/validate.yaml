@@ -57,6 +57,7 @@ jobs:
           roots=(
             clusters/staging/flux-system
             apps/staging/linkding
+            apps/staging/open-notebook
             infra/staging/controllers
             infra/staging/configs
             monitoring/staging/controllers

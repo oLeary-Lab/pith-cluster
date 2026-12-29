@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - namespace.yaml
+  - networkpolicy.yaml
+  - service.yaml
+  - storage.yaml
+  - surrealdb-deployment.yaml
+  - surrealdb-networkpolicy.yaml
+  - surrealdb-service.yaml
+  - surrealdb-storage.yaml
