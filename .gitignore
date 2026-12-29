@@ -6,3 +6,6 @@ install-pi-packages.sh
 
 # Local review artifacts (throwaway notes; not part of the deployed state)
 tmp/
+
+# Planning artifacts (throwaway; not part of the deployed state)
+tasks/
