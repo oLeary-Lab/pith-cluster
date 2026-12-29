@@ -4,7 +4,7 @@ metadata:
   name: open-notebook
 spec:
   ports:
-    - port:
+    - port: 8502
   selector:
     app: open-notebook
   type: ClusterIP

@@ -28,5 +28,9 @@ ingress:
 - hostname: grafana.olearylab.com
   service: http://traefik.traefik.svc.cluster.local:80
 
+# Private app behind Cloudflare Access (ADR-0005).
+- hostname: notai.olearylab.com
+  service: http://traefik.traefik.svc.cluster.local:80
+
 # This rule matches any traffic which didn't match a previous rule, and responds with HTTP 404.
 - service: http_status:404

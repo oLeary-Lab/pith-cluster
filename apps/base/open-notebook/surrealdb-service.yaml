@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: open-notebook-surrealdb
+spec:
+  ports:
+    - port: 8000
+  selector:
+    app: open-notebook-surrealdb
+  type: ClusterIP
